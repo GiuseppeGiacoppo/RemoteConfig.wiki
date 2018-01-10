@@ -22,6 +22,6 @@ public class MyApplication extends Application {
   }
 }
 ```
-This will initialize the library with default values. For advanced configuration, see [here](null)
+This will initialize the library with default values. For advanced configuration, see [here](https://github.com/GiuseppeGiacoppo/RemoteConfig/wiki/Advanced-Initialization)
 
 **That's it. The initialization phase is done**
