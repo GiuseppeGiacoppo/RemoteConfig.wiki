@@ -1,1 +1,1 @@
-Welcome to the **RemoteConfig ** library wiki!
+Welcome to the **RemoteConfig** library wiki!
