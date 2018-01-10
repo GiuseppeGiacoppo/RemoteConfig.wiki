@@ -19,4 +19,4 @@ When the initializer is created, you can initialize the library as follows:
 
 ```java
 RemoteConfig.initialize(initializer);
-`
+```
