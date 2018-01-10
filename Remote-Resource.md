@@ -74,10 +74,10 @@ appConfig.getRequestTimeout(); // it will return 20
 ```
 
 ## Fetch and Activate a configuration from server with a HTTP GET call
-To fetch an updated configuration you need to build a **Request**
+To fetch an updated configuration you need to build a **HttpRequest**
 ```java
-RemoteConfig.Request request = 
-        RemoteConfig.Request.newBuilder("http://your.configuration.json")
+RemoteConfig.HttpRequestrequest = 
+        RemoteConfig.HttpRequest.newBuilder("http://your.configuration.json")
                 .setCacheExpiration(60000)
                 .build();
 ```
