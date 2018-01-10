@@ -7,7 +7,7 @@ Create a class and implement the `RemoteResource.GetterModule<T>` interface
 ```java
 public class CustomGetterModule<T> implements RemoteResource.GetterModule<T> {
     @Override
-    public void find(RemoteConfig.Request request, RemoteResource.ResponseListener<T> callback) {
+    public void find(RemoteResource.ResponseListener<T> callback) {
         T config = null;
 
         // do your logic
