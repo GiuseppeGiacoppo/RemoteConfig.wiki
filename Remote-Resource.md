@@ -46,6 +46,16 @@ public class AppConfig {
 }
 ```
 ### Remote Resource instance
+Before accessing to your AppConfig remote resource, you have to initialize it. You can do it in your Application `onCreate` method.
+```java
+RemoteConfig.of(AppConfig.class).initialize(
+        new RemoteConfigSettings.Builder<AppConfig>()
+                .setInternalRepository(SharedPreferencesLocalRepository.create(this, AppConfig.class))
+                .setRemoteRepository(HttpGETRemoteRepository.create(AppConfig.class, "YOUR_JSON_URL"))
+                .build()
+);
+```
+
 Finally, you can get a reference to your AppConfig remote resource
 ```java
 RemoteResource<AppConfig> remoteResource = RemoteConfig.of(AppConfig.class);
@@ -73,37 +83,27 @@ AppConfig appConfig = remoteResource.get();
 appConfig.getRequestTimeout(); // it will return 20
 ```
 
-## Fetch and Activate a configuration from server with a HTTP GET call
-To fetch an updated configuration you need to build a **HttpRequest**
-```java
-RemoteConfig.HttpRequest request = 
-        RemoteConfig.HttpRequest.newBuilder("http://your.configuration.json")
-                .setCacheExpiration(60000)
-                .build();
-```
-### Set Cache Expiration
-When you fetch a new configuration, it will be stored on your device but it won't be active. Cache expiration lets you to avoid network calls if last fetched configuration is younger that the expiration value (in milliseconds).
-
-The default value is **4 hours**.
-
-### Set Headers
-Sometimes you want to set specific headers to the network call. You can set a Map<String,String> that will override the default headers
-
 ### Fetch new values
-Now it's time to contact the server
+Now it's time to fetch new values
 ```java
-remoteResource.fetch(request, new RemoteConfig.Callback() {
-    @Override
-    public void onSuccess() {
-        //Config fetched
-    }
-
-    @Override
-    public void onError(Throwable t) {
-        //Some error happened
-    }
-});
+remoteResource.fetch();
 ```
+Optionally, you can add listeners to fetch operation.
+After you successfully fetched new configuration, it won't be available until you don't activate it. Call `activateFetched()` to activate it
+
+```java
+remoteResource.fetch().addResponseListener(new RemoteResource.FetchResponse() {
+                    @Override
+                    public void onError(Throwable e) {
+                    }
+
+                    @Override
+                    public void onSuccess() {
+                        remoteResource.activateFetched();
+                    }
+                });
+```
+
 After you successfully fetched new configuration, it won't be available until you don't activate it. To activate:
 ```java
 remoteResource.activateFetched();
